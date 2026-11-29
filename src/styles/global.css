@@ -39,6 +39,8 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  /* Indice « faites glisser » posé par le script de fin de BaseLayout sur un tableau qui déborde (attribut, jamais de texte inséré dans un îlot React). */
+  [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -78,3 +80,11 @@ h1 { font-weight: 700; } h2 { font-weight: 650; } h3 { font-weight: 600; }
 :where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
 /* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
 .grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+
+/* Simulateurs : la colonne des champs suit la lecture du résultat (plus de grand vide sous le formulaire quand le résultat est bien plus long). */
+@media (min-width: 1024px) and (min-height: 760px) {
+  main :is(.grid, .lg\:grid) > form { position: sticky; top: 5rem; align-self: start; }
+}
+@media (min-width: 901px) and (min-height: 760px) {
+  .dg-grille > .dg-parcours { position: sticky; top: 5rem; }
+}

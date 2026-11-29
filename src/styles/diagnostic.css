@@ -41,6 +41,10 @@
   .dg-alerte { color: var(--dg-faible); font-weight: 600; }
   .dg-select { position: relative; }
   .dg-select select { appearance: none; -webkit-appearance: none; width: 100%; font: inherit; font-size: 16px; padding: 10px 38px 10px 12px; border: 1px solid var(--dg-ligne); border-radius: 10px; background: var(--dg-bg); color: var(--dg-ink); min-height: 46px; }
+  /* Choix affiché en entier (libellés longs coupés au téléphone) : bloc qui passe à la ligne, vrai <select> transparent par-dessus (même motif que SelectField). */
+  .dg-affiche { display: flex; align-items: center; min-height: 46px; padding: 6px 38px 6px 12px; border: 1px solid var(--dg-ligne); border-radius: 10px; background: var(--dg-bg); color: var(--dg-ink); font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+  .dg-select:has(> .dg-affiche) select { position: absolute; inset: 0; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+  .dg-select:has(> select:focus-visible) > .dg-affiche { outline: 2px solid var(--dg-accent); outline-offset: 1px; }
   .dg-chevron { position: absolute; right: 12px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none; color: var(--dg-muted); }
 
   /* Tuile à compteur − / + */

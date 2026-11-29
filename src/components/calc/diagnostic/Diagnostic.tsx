@@ -174,14 +174,14 @@ export default function Diagnostic({ lang = 'fr', links, privacyHref, contactEma
       <>
         <div className="dg-champ">
           <label htmlFor="dg-ex" className="dg-champ-label">{t.exercice}</label>
-          <div className="dg-select"><select id="dg-ex" value={exercice} onChange={(e) => choisirExercice(e.target.value as Exercice)} aria-describedby="dg-ex-help">
+          <div className="dg-select"><span aria-hidden="true" data-choix className="dg-affiche">{t.ex[exercice]}</span><select id="dg-ex" value={exercice} onChange={(e) => choisirExercice(e.target.value as Exercice)} aria-describedby="dg-ex-help">
             {EXERCICES.map((e) => <option key={e} value={e}>{t.ex[e]}</option>)}
           </select><Chevron /></div>
           <p id="dg-ex-help" className="dg-aide">{t.exAide}</p>
         </div>
         <div className="dg-champ">
           <label htmlFor="dg-dep" className="dg-champ-label">{t.dep}</label>
-          <div className="dg-select"><select id="dg-dep" value={dep} onChange={(e) => setDep(e.target.value)}>
+          <div className="dg-select"><span aria-hidden="true" data-choix className="dg-affiche">{dep ? depOptions.find((o) => o.value === dep)?.label : t.depChoisir}</span><select id="dg-dep" value={dep} onChange={(e) => setDep(e.target.value)}>
             <option value="" disabled>{t.depChoisir}</option>
             {depOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select><Chevron /></div>
