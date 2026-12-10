@@ -83,7 +83,7 @@ const penTxt = `${HD.penalite_delai.semaine}, ${HD.penalite_delai.deux}, ${HD.pe
       <li>Maîtrise des charges = 50 + (part du loyer du repère − votre part) × 100 × {HD.points_par_point_loyer}.</li>
       <li>Équipe = 50 − écart entre votre poids de personnel et celui du repère (logarithme du rapport × {HD.penalite_equipe_max}, plafonné à {HD.penalite_equipe_max} points) + {HD.points_par_acte} points par activité déléguée au-delà de deux.</li>
       <li>Organisation = 90 − part des créneaux manqués × 100 × {HD.points_par_point_lapins} − pénalité de délai ({penTxt} points selon la réponse).</li>
-      <li>Note globale = moyenne des axes débloqués. Elle est provisoire tant que les quatre étapes ne sont pas remplies.</li>
+      <li>Note globale = moyenne des axes débloqués. Elle ne porte sur tout le cabinet qu’une fois les quatre étapes remplies.</li>
     </ul>
     <h3>Les gains possibles</h3>
     <p>Chaque gain applique une part prudente à un écart calculé sur vos réponses, puis s’arrondit à la centaine d’euros. Ce sont des ordres de grandeur, pas des promesses.</p>
@@ -163,7 +163,7 @@ const penTxt = `${HD.penalite_delai.semaine}, ${HD.penalite_delai.deux}, ${HD.pe
       <li>Cost control = 50 + (benchmark rent share − your share) × 100 × {HD.points_par_point_loyer}.</li>
       <li>Team = 50 − gap between your staff share and the benchmark’s (log of the ratio × {HD.penalite_equipe_max}, capped at {HD.penalite_equipe_max} points) + {HD.points_par_acte} points per delegated duty beyond two.</li>
       <li>Organisation = 90 − share of slots missed × 100 × {HD.points_par_point_lapins} − wait penalty ({penTxt} points by answer).</li>
-      <li>Overall score = mean of the unlocked areas, provisional until all four steps are done.</li>
+      <li>Overall score = mean of the unlocked areas, covering the whole practice only once all four steps are done.</li>
     </ul>
     <h3>Possible gains</h3>
     <p>Each gain applies a cautious share to a gap worked out from your answers, then is rounded to the nearest hundred euros. They are orders of magnitude, not promises.</p>
