@@ -69,8 +69,9 @@ describe('coût employeur 2026', () => {
   it('exemple Urssaf : 2 000 € brut en juin 2026, 50 salariés ou plus → coefficient 0,3178', () => {
     expect(coefRgdu(2000, { cinquanteEtPlus: true })).toBeCloseTo(0.3178, 4);
   });
-  it('au-delà de 2,9293 Smic : plus de réduction', () => {
-    expect(coefRgdu(2.93 * 1867.02)).toBe(0);
+  it('à 3 Smic du 1er janvier 2026 (5 469 €) : plus de réduction', () => {
+    expect(coefRgdu(3 * 1823.03)).toBe(0);
+    expect(coefRgdu(5460)).toBeGreaterThan(0);
   });
   it('assistant(e) dentaire au minimum conventionnel : 13,93 € × 151,67 h', () => {
     const b = brutMinimal('assistant_dentaire');
@@ -78,8 +79,8 @@ describe('coût employeur 2026', () => {
     const c = coutEmployeur(b);
     expect(c.cout).toBeCloseTo(b * (1 + 0.41306 - c.coefRgdu), 6);
   });
-  it('emploi conventionnel sous le Smic : le Smic s’applique (réceptionniste 12,02 € < 12,31 €)', () => {
-    expect(brutMinimal('receptionniste')).toBeCloseTo(12.31 * 151.67, 6);
+  it('emploi conventionnel sous le Smic : le Smic s’applique (réceptionniste 12,02 € < 12,51 €)', () => {
+    expect(brutMinimal('receptionniste')).toBeCloseTo(12.51 * 151.67, 6);
   });
 });
 
@@ -112,7 +113,7 @@ describe('ce qui vous distingue', () => {
 
 describe('coût employeur : jamais sous le brut au Smic', () => {
   it('au Smic, cotisations 41,306 % > coefficient maximal 39,81 % : coût ≥ brut', () => {
-    const c = coutEmployeur(1867.02);
+    const c = coutEmployeur(1897.35);
     expect(c.coefRgdu).toBeLessThanOrEqual(0.3981);
     expect(c.cout).toBeGreaterThan(c.brut);
   });

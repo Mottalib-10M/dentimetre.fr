@@ -1,7 +1,7 @@
 {
   "_lisezmoi": "Paramètres du site (RECETTE §4). Les honoraires par territoire vivent dans ameli.json (scripts/data/build-ameli.py), les comptes des cabinets dans unasa.json (scripts/data/build-unasa.py). Chaque bloc ci-dessous porte l'année de ses données et la clé de sa source.",
   "year": 2026,
-  "retrieved_at": "2026-10-19",
+  "retrieved_at": "2026-12-10",
   "valid_from": "2026-01-01",
   "valid_to": "2026-12-31",
   "defauts": {
@@ -134,9 +134,9 @@
       "assistant_formation_moins_26": 10.82,
       "assistant_formation_26_plus": 12.02
     },
-    "smic_horaire": 12.31,
-    "smic_mensuel": 1867.02,
-    "smic_depuis": "2026-06-01",
+    "smic_horaire": 12.51,
+    "smic_mensuel": 1897.35,
+    "smic_depuis": "2026-12-01",
     "_source_smic": "spSmic"
   },
   "employeur_2026": {
@@ -164,8 +164,10 @@
       "tdelta_moins_50": 0.3781,
       "tdelta_50_plus": 0.3821,
       "p": 1.75,
-      "seuil_smic": 2.9293,
-      "seuil_depuis": "2026-06-01"
+      "_note": "Urssaf (relu le 2026-12-10) : en 2026, la réduction s'annule à 3 Smic calculés sur la valeur du 1er janvier 2026 (12,02 € × 35 × 52 ÷ 12 = 1 823,03 €), soit 5 469 € brut par mois ; la formule « 2,9293 × Smic du 1er juin » en est la même borne. Coefficient lié au Smic du 1er décembre 2026 pas encore publié par l'Urssaf : on garde 3 Smic du 1er janvier (échéance dans echeances.json).",
+      "seuil_smic": 3,
+      "smic_reference_mensuel": 1823.03,
+      "seuil_depuis": "2026-01-01"
     },
     "plafond_mensuel": 4005
   },
@@ -430,8 +432,8 @@
     "spSmic": {
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
       "label": {
-        "fr": "Service-public.gouv.fr, Smic au 1er juin 2026 (fiche F2300)",
-        "en": "Service-public.gouv.fr, minimum wage from 1 June 2026 (F2300)"
+        "fr": "Service-public.gouv.fr, Smic au 1er décembre 2026 (fiche F2300)",
+        "en": "Service-public.gouv.fr, minimum wage from 1 December 2026 (F2300)"
       }
     },
     "urssafTaux": {

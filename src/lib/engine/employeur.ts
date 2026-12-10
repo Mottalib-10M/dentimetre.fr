@@ -18,8 +18,8 @@ export const tauxPatronal = Object.values(E.taux).reduce((a, b) => a + b, 0);
 export function coefRgdu(brutMensuel: number, opts: { cinquanteEtPlus?: boolean; heuresMois?: number } = {}): number {
   const R = E.rgdu;
   const tdelta = opts.cinquanteEtPlus ? R.tdelta_50_plus : R.tdelta_moins_50;
-  // Smic de référence proratisé au temps de travail (temps partiel : la même proportion de Smic).
-  const smic = S.smic_mensuel * ((opts.heuresMois ?? S.heures_mois) / S.heures_mois);
+  // Smic de référence de la RGDU (Urssaf : valeur du 1er janvier 2026), proratisé au temps de travail.
+  const smic = R.smic_reference_mensuel * ((opts.heuresMois ?? S.heures_mois) / S.heures_mois);
   if (brutMensuel <= 0) return 0;
   const x = 0.5 * ((R.seuil_smic * smic) / brutMensuel - 1);
   if (x <= 0) return 0;

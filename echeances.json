@@ -1,0 +1,8 @@
+[
+  {"page": "/fr/", "chiffre": "Smic au 1er janvier 2027 (assiette minimale CARCDSF, planchers de la grille)", "source": "décret, Journal officiel ; https://www.service-public.gouv.fr/particuliers/vosdroits/F2300", "relireLe": "2026-12-20"},
+  {"page": "/fr/salaire-assistante-dentaire/", "chiffre": "coefficient de la réduction générale après le Smic du 1er décembre 2026", "source": "https://www.urssaf.fr/accueil/employeur/beneficier-exonerations/reduction-generale-cotisation.html", "relireLe": "2026-12-17"},
+  {"page": "/fr/", "chiffre": "barème CARCDSF 2027", "source": "https://www.carcdsf.fr/cotisations-du-praticien/montant-des-cotisations", "relireLe": "2027-01-15"},
+  {"page": "/fr/", "chiffre": "taux Urssaf et réduction générale 2027", "source": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html", "relireLe": "2027-01-05"},
+  {"page": "/fr/salaire-assistante-dentaire/", "chiffre": "grille de salaires IDCC 1619 pour 2027", "source": "avenant salaires, Légifrance (celui de 2026 date du 12 février 2026)", "relireLe": "2027-02-15"},
+  {"page": "/fr/", "chiffre": "honoraires moyens 2026 (Assurance Maladie)", "source": "https://data.ameli.fr/explore/dataset/honoraires/", "relireLe": "2027-10-05"}
+]
