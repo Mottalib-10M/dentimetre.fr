@@ -18,7 +18,7 @@ import { DEP_CODES, depName, regName, type Spec, SPECS, DATA_YEAR } from '../../
 import { dansDep } from '../../lib/dep-fr';
 import { P } from '../../lib/engine/params';
 import { formatMoney, formatPercent, formatNumber, ordinal } from '../../lib/format';
-import { readParams, num, str, updateURL } from '../../lib/url-state';
+import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
 
 type L = 'fr' | 'en';
 const TX = {
@@ -168,7 +168,7 @@ export default function Benchmark({ lang = 'fr', methodHref, spec: spec0 = 'omni
   const srcLabel = `UNASA ${UNASA_YEAR}, ${formatNumber(R.U.echantillon, 0, lang)} ${t.cabinets}${R.U.quartile ? `, ${t.quart.replace('{q}', String(R.U.quartile))}` : ''}${R.U.proxy ? `, ${t.proxy}` : ''}${R.U.fragile ? `, ${t.fragile}` : ''}`;
   const fill = (s: string) => s.replace('{annee}', String(DATA_YEAR)).replace('{src}', srcLabel);
   const rangTxt = R.rang ? (R.rang.sous ? t.rangSous : R.rang.au ? t.rangAu : t.rangCentile.replace('{c}', ordinal(R.rang.centile!, lang))) : '';
-  const copy = () => { const txt = `${t.head} : ${headline} (${$(R.comp)}) · ${benefLabel} : ${$(R.c.benefice)} · ${window.location.href}`; navigator.clipboard?.writeText(txt).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }); };
+  const copy = () => { const txt = `${t.head} : ${headline} (${$(R.comp)}) · ${benefLabel} : ${$(R.c.benefice)} · ${lienPartage()}`; navigator.clipboard?.writeText(txt).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }); };
   const resRef = useRef<HTMLDivElement>(null);
   const depOptions = DEP_CODES.map((c) => ({ value: c, label: `${c} · ${depName(c)}` }));
 
@@ -253,7 +253,7 @@ export default function Benchmark({ lang = 'fr', methodHref, spec: spec0 = 'omni
           <details className="mt-3 text-sm text-navy-700"><summary className="cursor-pointer font-medium">{t.hyp}</summary><p className="mt-2">{fill(t.hypText)} {methodHref && <a href={methodHref} className="underline">{t.method}</a>}</p></details>
           <div className="no-print mt-4 flex flex-wrap gap-2 text-sm">
             <button type="button" onClick={copy} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{copied ? t.copied : t.copy}</button>
-            <button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{t.share}</button>
+            <button type="button" onClick={() => navigator.clipboard?.writeText(lienPartage())} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{t.share}</button>
             <button type="button" onClick={() => window.print()} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{t.print}</button>
           </div>
         </div>
